@@ -296,3 +296,51 @@ details.faq p { padding: 0 0 18px; color: var(--texte-doux); max-width: 60ch; }
 /* Textes saisis par les utilisateurs : jamais de débordement */
 .commande, .produit-ligne .nom, .app-entete .nom-boutique, .bloc { overflow-wrap: anywhere; }
 .app-entete .btn { white-space: nowrap; }
+
+/* ===== Refonte graphique : tressage, scène, rythme ===== */
+::selection { background: var(--safran); color: var(--encre); }
+.btn { transition: background .15s, border-color .15s, transform .15s; }
+.btn-primaire:hover { transform: translateY(-1px); }
+.btn-primaire:active { transform: none; }
+.surlign { background: none; color: inherit; box-shadow: inset 0 -0.26em 0 var(--safran); }
+.hero { position: relative; overflow: hidden; padding-bottom: 72px; }
+.hero h1 { font-size: clamp(2.5rem, 9vw, 4.25rem); line-height: 1.04; letter-spacing: -0.035em; max-width: 15ch; }
+.chiffres { list-style: none; margin: 36px 0 0; padding: 22px 0 0; border-top: 1px solid var(--ligne); display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.chiffres strong { display: block; font-size: clamp(1.5rem, 5vw, 2.125rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--malachite); }
+.chiffres span { display: block; margin-top: 6px; font-size: .875rem; line-height: 1.35; color: var(--texte-doux); }
+.scene { position: relative; padding: 28px 0 56px; }
+.scene::before { content: ''; position: absolute; inset: 0 8% 24px 8%; border-radius: 32px; background: var(--malachite-pale) url(/assets/tressage.svg); border: 1px solid #C5DDD3; }
+.scene .telephone { position: relative; }
+.bulle { position: absolute; left: 0; bottom: 0; width: min(250px, 78%); display: grid; gap: 2px; background: var(--blanc); border: 1px solid var(--encre); border-radius: 16px 16px 16px 4px; padding: 12px 14px; font-size: .8125rem; line-height: 1.4; }
+.bulle-titre { font-size: .75rem; font-weight: 600; color: var(--malachite); }
+.bulle .num { font-family: var(--mono); font-size: 1.75rem; font-weight: 500; letter-spacing: .06em; line-height: 1.15; }
+.bulle strong { font-size: 1rem; margin-top: 2px; }
+.pour-qui { border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); background: var(--blanc); padding: 18px 0; }
+.pour-qui .conteneur { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.pour-qui p { font-weight: 600; }
+.pour-qui ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pour-qui li { border: 1px solid var(--ligne); background: var(--sable); border-radius: 22px; padding: 6px 14px; font-size: .9375rem; font-weight: 600; }
+.section { padding: 80px 0; }
+.section h2 { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -0.03em; }
+.etapes li { padding: 26px 22px; }
+.etapes li::before { content: counter(etape, decimal-leading-zero); position: static; display: block; width: auto; height: auto; border: 0; border-radius: 0; margin-bottom: 14px; font-family: var(--mono); font-size: 1.75rem; font-weight: 500; color: var(--malachite); place-items: initial; }
+.etapes li { border-top: 5px solid var(--safran); }
+.etapes li:first-child { border-top-left-radius: var(--rayon); }
+.carte-prix { border-radius: 16px; }
+.cta-final { background: var(--malachite) url(/assets/tressage-clair.svg); padding: 88px 0; }
+.cta-final h2 { font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: -0.03em; max-width: 16ch; }
+.cta-mobile { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0)); background: var(--sable); border-top: 1px solid var(--ligne); }
+body { padding-bottom: 72px; }
+@media (min-width: 820px) {
+  .cta-mobile { display: none; } body { padding-bottom: 0; }
+  .hero { padding: 88px 0 104px; }
+  .etapes li { padding: 28px 24px 30px; }
+  .scene { padding: 36px 0 64px; }
+  .bulle { left: -28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes monter { from { opacity: 0; transform: translateY(16px); } }
+  .hero h1, .hero .promesse, .hero .actions, .chiffres, .scene { animation: monter .65s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .promesse { animation-delay: .08s; } .hero .actions { animation-delay: .16s; }
+  .chiffres { animation-delay: .24s; } .scene { animation-delay: .2s; }
+}
