@@ -1,0 +1,105 @@
+/* Dukaa — vitrine publique. Les couleurs de la boutique arrivent par --accent. */
+:root {
+  --accent: #0B6B4F;
+  --accent-texte: #FFFFFF;
+  --fond: #F6F1E9;
+  --carte: #FFFFFF;
+  --texte: #14110F;
+  --doux: #5B5650;
+  --ligne: #E3DCCF;
+  --erreur: #A8321F;
+  --erreur-fond: #FBEAE6;
+  --police: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+[data-mode="sombre"] {
+  --fond: #14110F; --carte: #1F1B18; --texte: #F6F1E9; --doux: #B9B2A6; --ligne: #38322D;
+  --erreur: #F2A593; --erreur-fond: #3A1D17;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: var(--police); font-size: 1rem; line-height: 1.5;
+  background: var(--fond); color: var(--texte); font-variant-numeric: tabular-nums;
+}
+body.verrou { overflow: hidden; }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.02em; line-height: 1.15; }
+p { margin: 0; }
+a { color: var(--texte); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[data-mode="sombre"] :focus-visible { outline-color: #F2A93B; }
+.mono { font-family: var(--mono); }
+.cache { display: none !important; }
+.v-chargement { padding: 60px 20px; text-align: center; color: var(--doux); }
+
+.v-page { width: min(760px, 100%); margin-inline: auto; padding-bottom: 120px; }
+
+.v-entete { padding: 28px 20px 20px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; border-bottom: 1px solid var(--ligne); }
+.v-logo { width: 64px; height: 64px; border-radius: 16px; background: var(--accent); color: var(--accent-texte); display: grid; place-items: center; font-weight: 800; font-size: 1.75rem; object-fit: cover; border: 1px solid var(--ligne); }
+.v-entete h1 { font-size: 1.625rem; font-weight: 800; }
+.v-ville { color: var(--doux); font-size: .9375rem; margin-top: 2px; }
+.v-desc { grid-column: 1 / -1; color: var(--doux); max-width: 60ch; }
+
+.v-cats { display: flex; gap: 8px; overflow-x: auto; padding: 14px 20px; border-bottom: 1px solid var(--ligne); }
+.v-cats button { flex: none; min-height: 44px; padding: 8px 16px; border-radius: 22px; border: 1px solid var(--ligne); background: var(--carte); color: var(--texte); font: 600 .9375rem var(--police); cursor: pointer; }
+.v-cats button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-texte); }
+
+.v-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 20px; }
+.v-produit { background: var(--carte); border: 1px solid var(--ligne); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.v-photo { aspect-ratio: 1 / 1; width: 100%; object-fit: cover; background: var(--ligne); display: grid; place-items: center; font-size: 2.25rem; font-weight: 800; color: var(--doux); }
+.v-produit .corps { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.v-produit h3 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+.v-produit .texte { font-size: .875rem; color: var(--doux); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.v-prix { font-weight: 700; margin-top: auto; padding-top: 6px; }
+.v-ajout { margin-top: 8px; }
+
+.v-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--ligne); background: var(--carte); color: var(--texte); font: 600 1rem/1.2 var(--police); cursor: pointer; text-decoration: none; }
+.v-btn-accent { background: var(--accent); border-color: var(--accent); color: var(--accent-texte); }
+[data-mode="sombre"] .v-btn-accent { border-color: var(--ligne); }
+.v-btn-plein { width: 100%; }
+.v-btn[disabled] { opacity: .6; cursor: wait; }
+
+.v-pas { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; border: 1px solid var(--ligne); border-radius: 12px; overflow: hidden; margin-top: 8px; background: var(--carte); }
+.v-pas button { min-height: 44px; border: 0; background: none; color: var(--texte); font: 600 1.25rem var(--police); cursor: pointer; }
+.v-pas span { text-align: center; font-weight: 700; }
+
+.v-vide { margin: 20px; padding: 36px 16px; text-align: center; color: var(--doux); border: 1px dashed var(--ligne); border-radius: 14px; }
+.v-vide strong { display: block; color: var(--texte); margin-bottom: 4px; }
+
+.v-barre { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0)); background: var(--fond); border-top: 1px solid var(--ligne); z-index: 20; }
+.v-barre .v-btn { width: min(728px, 100%); margin-inline: auto; display: flex; justify-content: space-between; }
+
+.v-pied { text-align: center; padding: 8px 20px 24px; color: var(--doux); font-size: .875rem; }
+.v-pied a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px; font-weight: 600; }
+.v-pied img { width: 24px; height: 24px; }
+
+.v-voile { position: fixed; inset: 0; background: rgba(20, 17, 15, .55); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
+.v-feuille { background: var(--fond); color: var(--texte); width: min(560px, 100%); max-height: 92vh; overflow-y: auto; border-radius: 20px 20px 0 0; border: 1px solid var(--ligne); padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0)); }
+.v-feuille-tete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.v-feuille h2 { font-size: 1.375rem; font-weight: 800; }
+.v-ligne { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--ligne); align-items: center; }
+.v-ligne .nom { font-weight: 600; }
+.v-ligne .pu { color: var(--doux); font-size: .875rem; }
+.v-ligne .v-pas { width: 132px; margin-top: 0; grid-row: 1 / span 2; grid-column: 2; }
+.v-total { display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 800; padding: 16px 0; }
+.v-champ { display: grid; gap: 6px; margin-bottom: 14px; }
+.v-champ label { font-weight: 600; font-size: .9375rem; }
+.v-champ input, .v-champ textarea { width: 100%; min-height: 44px; padding: 10px 12px; font: 400 1rem/1.4 var(--police); color: var(--texte); background: var(--carte); border: 1px solid var(--ligne); border-radius: 10px; }
+.v-champ textarea { min-height: 76px; resize: vertical; }
+.v-erreur { background: var(--erreur-fond); color: var(--erreur); border: 1px solid var(--erreur); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: .9375rem; }
+.v-note { color: var(--doux); font-size: .875rem; margin-top: 10px; text-align: center; }
+
+.v-confirm { text-align: center; padding: 8px 0 4px; }
+.v-confirm .numero { font-family: var(--mono); font-size: 3rem; font-weight: 500; letter-spacing: .06em; line-height: 1.1; margin: 10px 0 6px; }
+.v-confirm p { color: var(--doux); margin-bottom: 18px; }
+
+@media (min-width: 640px) {
+  .v-grille { grid-template-columns: repeat(3, 1fr); }
+  .v-voile { align-items: center; }
+  .v-feuille { border-radius: 20px; }
+}
+
+/* Textes saisis par les commerçants et les clients : jamais de débordement */
+.v-produit h3, .v-produit .texte, .v-ligne .nom, .v-entete h1, .v-desc { overflow-wrap: anywhere; }
